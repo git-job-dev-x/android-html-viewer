@@ -1,0 +1,258 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Top Menu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="?attr/colorPrimary">
+
+        <!-- File menu Button -->
+        <Button
+            android:id="@+id/button_menu_file"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="File" />
+
+        <!-- Edit menu Button -->
+        <Button
+            android:id="@+id/button_menu_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit" />
+
+        <!-- Temp html input Button -->
+        <Button
+            android:id="@+id/buttonToggleTempHtmlInput"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Temp" />
+
+        <!-- Run Button -->
+        <Button
+            android:id="@+id/runButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Run"/>
+    </LinearLayout>
+
+    <!-- File Submenu -->
+    <LinearLayout
+        android:id="@+id/file_submenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"> <!-- Initially hidden -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/newButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="New"/>
+
+            <Button
+                android:id="@+id/renameButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rename"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center">
+
+            <Button
+                android:id="@+id/saveButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Save"
+                android:enabled="false"/> <!-- Initially disabled -->
+
+            <Button
+                android:id="@+id/saveNewButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Save New"/>
+        </LinearLayout>
+
+        <!-- HTML File Selection Dropdown -->
+        <Spinner
+            android:id="@+id/htmlFileSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center">
+
+            <Button
+                android:id="@+id/loadButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Load Selected HTML"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Edit Submenu -->
+    <LinearLayout
+        android:id="@+id/edit_submenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"> <!-- Initially hidden -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/pasteEndButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Paste at end"/>
+
+            <Button
+                android:id="@+id/pasteEndScriptButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Paste script at end"/>
+
+            <Button
+                android:id="@+id/pasteAtButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Paste at"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/copyAllButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Copy all"/>
+
+            <Button
+                android:id="@+id/copyScriptButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Copy script"/>
+
+            <Button
+                android:id="@+id/copyScriptAtButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Copy script at"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/clearButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"/>
+
+            <Button
+                android:id="@+id/clearScriptButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear script"/>
+
+            <Button
+                android:id="@+id/clearScriptAtButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear script at"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/restoreButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Restore"
+                android:enabled="false"/> <!-- Initially disabled -->
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/htmlInputScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <EditText
+            android:id="@+id/htmlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter HTML here"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:scrollbars="vertical"
+            android:overScrollMode="always"
+            android:padding="16dp" />
+    </ScrollView>
+
+    <ScrollView
+        android:id="@+id/tempHtmlInputScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/border_red"> <!-- Set the border drawable here -->
+
+            <EditText
+                android:id="@+id/tempHtmlInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter temporary HTML here"
+                android:inputType="textMultiLine"
+                android:gravity="top|start"
+                android:scrollbars="vertical"
+                android:overScrollMode="always"
+                android:padding="16dp" />
+        </FrameLayout>
+    </ScrollView>
+</LinearLayout>
